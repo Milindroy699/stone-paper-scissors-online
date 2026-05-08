@@ -1,0 +1,13 @@
+{
+  "name": "stone-paper-scissors-online",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mobile-first realtime Stone Paper Scissors MVP.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

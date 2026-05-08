@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffcf33" />
+    <title>Stone Paper Scissors Online</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar" aria-label="Game status">
+        <div>
+          <p class="eyebrow">Stone Paper Scissors</p>
+          <h1>Throw fast. Flex faster.</h1>
+        </div>
+        <div class="streak-pill" id="streakPill">🔥 0</div>
+      </section>
+
+      <section class="stage" id="app" aria-live="polite"></section>
+
+      <section class="toast-area" id="toastArea" aria-live="assertive"></section>
+    </main>
+
+    <template id="landingTemplate">
+      <div class="panel hero-panel">
+        <div class="throw-orbit" aria-hidden="true">
+          <span>🪨</span>
+          <span>📄</span>
+          <span>✂️</span>
+        </div>
+        <label class="field">
+          <span>Your name</span>
+          <input id="playerName" maxlength="18" autocomplete="nickname" placeholder="Milind" />
+        </label>
+        <div class="action-grid">
+          <button class="primary-action" data-action="create">Create Game</button>
+          <button class="secondary-action" data-action="showJoin">Join Game</button>
+        </div>
+      </div>
+    </template>
+
+    <template id="joinTemplate">
+      <div class="panel">
+        <button class="ghost-link" data-action="home">← Back</button>
+        <h2>Join a Room</h2>
+        <label class="field">
+          <span>Your name</span>
+          <input id="joinName" maxlength="18" autocomplete="nickname" placeholder="Akash" />
+        </label>
+        <label class="field">
+          <span>Room code</span>
+          <input id="roomCode" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="482913" />
+        </label>
+        <button class="primary-action full" data-action="join">Join Game</button>
+      </div>
+    </template>
+  </body>
+  <script src="/app.js" defer></script>
+</html>
