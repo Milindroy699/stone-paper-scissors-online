@@ -169,6 +169,12 @@ function renderGame() {
         </div>
         <div class="timer" id="timer">5</div>
       </div>
+      <div class="throw-ready ${me?.choice === "locked" ? "locked" : ""}" aria-hidden="true">
+        <span class="ready-hand">✊</span>
+        <span class="ready-burst">1</span>
+        <span class="ready-burst">2</span>
+        <span class="ready-burst">3</span>
+      </div>
       ${playersMarkup()}
       <div class="choice-grid">
         ${["stone", "paper", "scissors"].map((choice) => choiceButton(choice, me?.choice)).join("")}

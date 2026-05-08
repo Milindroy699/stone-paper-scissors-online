@@ -345,6 +345,104 @@ input:focus {
   margin-bottom: 18px;
 }
 
+.throw-ready {
+  align-items: center;
+  background: linear-gradient(135deg, rgba(255, 207, 51, 0.32), rgba(47, 215, 163, 0.2));
+  border: 1px solid rgba(23, 18, 15, 0.1);
+  border-radius: 18px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr auto auto auto;
+  margin: -2px 0 14px;
+  min-height: 76px;
+  overflow: hidden;
+  padding: 10px 14px;
+  position: relative;
+}
+
+.throw-ready::before {
+  color: var(--muted);
+  content: "Ready?";
+  font-size: 0.8rem;
+  font-weight: 900;
+  left: 14px;
+  position: absolute;
+  text-transform: uppercase;
+  top: 10px;
+}
+
+.ready-hand {
+  animation: readyThrow 1.05s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  display: inline-flex;
+  filter: drop-shadow(0 12px 16px rgba(23, 18, 15, 0.16));
+  font-size: 3.2rem;
+  justify-self: start;
+  margin-top: 12px;
+  transform-origin: 20% 80%;
+}
+
+.ready-burst {
+  align-items: center;
+  animation: countPop 3.15s ease-in-out infinite;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.84rem;
+  font-weight: 950;
+  height: 30px;
+  justify-content: center;
+  width: 30px;
+}
+
+.ready-burst:nth-of-type(2) {
+  animation-delay: 1.05s;
+}
+
+.ready-burst:nth-of-type(3) {
+  animation-delay: 2.1s;
+}
+
+.throw-ready.locked .ready-hand {
+  animation: lockedPulse 0.7s ease infinite;
+}
+
+.throw-ready.locked::before {
+  content: "Locked";
+}
+
+@keyframes readyThrow {
+  0%,
+  100% {
+    transform: rotate(-14deg) translate(0, 0) scale(1);
+  }
+  35% {
+    transform: rotate(7deg) translate(16px, -7px) scale(1.05);
+  }
+  62% {
+    transform: rotate(-8deg) translate(4px, 5px) scale(0.98);
+  }
+}
+
+@keyframes countPop {
+  0%,
+  26%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.9);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes lockedPulse {
+  50% {
+    transform: scale(1.08) rotate(-6deg);
+  }
+}
+
 .timer {
   align-items: center;
   background: var(--coral);
